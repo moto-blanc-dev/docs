@@ -13,9 +13,9 @@ This guide covers installing and updating **PixelOS 17.2 (Android 17 QPR2)** on 
 - **Version**: PixelOS 17.2 (`CP4A.261205.010`, Android 17 QPR2 / SDK 37)
 - **Security Patch**: `2026-12-05`
 - **Kernel**: `6.12.38-android16-5-gb059e02d4f1b-4k` (`KMI_GENERATION=5`, 660/660 stock modules matched)
-- **OTA Package**: `PixelOS_blanc-17.2-20261228-1013.zip` (`2,492,435,814` bytes / `2.32 GiB`)
-- **SHA-256**: `e4cfd600d0cb11769b08fa5497d7cfb959f7f462dd04b3c4c8eed5e2470d1498`
-- **Direct OTA Download (Cloudflare R2)**: [PixelOS_blanc-17.2-20261228-1013.zip](https://blanc-ota.hcgstudio.com/pixelos/seventeen/PixelOS_blanc-17.2-20261228-1013.zip)
+- **OTA Package**: `PixelOS_blanc-17.2-20261228-1122.zip` (`2,491,601,281` bytes / `2.32 GiB`)
+- **SHA-256**: `1b8eaf2360f39ff47110bb515a47f61c3d5b0cf3b4b114620eb2dfa05e556d45`
+- **Direct OTA Download (Cloudflare R2)**: [PixelOS_blanc-17.2-20261228-1122.zip](https://blanc-ota.hcgstudio.com/pixelos/seventeen/PixelOS_blanc-17.2-20261228-1122.zip)
 - **GitHub Release (First-Flash Images & Helper Script)**: [pixelos-17.2-20261228](https://github.com/moto-blanc-dev/ota/releases/tag/pixelos-17.2-20261228)
 - **In-App OTA Metadata**: Enabled (**Settings → System → System update**)
 - **Build from Source**: [build.md](../build.md)
@@ -34,7 +34,7 @@ Download the OTA ZIP from Cloudflare R2 and the first-flash files from GitHub Re
 
 | File | Description |
 | --- | --- |
-| `PixelOS_blanc-17.2-20261228-1013.zip` | Virtual A/B Partial OTA package (Cloudflare R2 direct link: `boot`, `recovery`, `system`, `system_dlkm`, `system_ext`, `product`, `vbmeta_system`) |
+| `PixelOS_blanc-17.2-20261228-1122.zip` | Virtual A/B Partial OTA package (Cloudflare R2 direct link: `boot`, `recovery`, `system`, `system_dlkm`, `system_ext`, `product`, `vbmeta_system`) |
 | `boot.img` | First-flash GKI `6.12.38-android16-5` kernel image |
 | `recovery.img` | First-flash PixelOS 17 Recovery (Goodix THP dual-screen touch enabled) |
 | `vbmeta_system.img` | First-flash `vbmeta_system` image |
@@ -75,7 +75,7 @@ Once the device boots into **PixelOS Recovery** (touchscreen works directly):
 2. Return to the main menu and tap **Apply update → Apply from ADB**.
 3. Run on your PC:
    ```bash
-   adb sideload PixelOS_blanc-17.2-20261228-1013.zip
+   adb sideload PixelOS_blanc-17.2-20261228-1122.zip
    ```
    > `update_engine_sideload` installs the 7 system/kernel partitions to the inactive slot while keeping stock `vendor` / `odm` / `vendor_dlkm` intact. If prompted to reboot to recovery for add-ons, choose **No**.
 4. Tap **Reboot system now** to boot into PixelOS 17.2.
@@ -103,9 +103,9 @@ After initial installation, install future updates directly from **Settings → 
 - **当前版本**：PixelOS 17.2 (`CP4A.261205.010`, Android 17 QPR2 / SDK 37)
 - **安全补丁**：`2026-12-05`
 - **内核版本**：`6.12.38-android16-5-gb059e02d4f1b-4k` (`KMI_GENERATION=5`, 660/660 模块 0 失配)
-- **OTA 包名**：`PixelOS_blanc-17.2-20261228-1013.zip`（`2,492,435,814` 字节 / `2.32 GiB`）
-- **SHA-256**：`e4cfd600d0cb11769b08fa5497d7cfb959f7f462dd04b3c4c8eed5e2470d1498`
-- **OTA 直链（Cloudflare R2）**：[PixelOS_blanc-17.2-20261228-1013.zip](https://blanc-ota.hcgstudio.com/pixelos/seventeen/PixelOS_blanc-17.2-20261228-1013.zip)
+- **OTA 包名**：`PixelOS_blanc-17.2-20261228-1122.zip`（`2,491,601,281` 字节 / `2.32 GiB`）
+- **SHA-256**：`1b8eaf2360f39ff47110bb515a47f61c3d5b0cf3b4b114620eb2dfa05e556d45`
+- **OTA 直链（Cloudflare R2）**：[PixelOS_blanc-17.2-20261228-1122.zip](https://blanc-ota.hcgstudio.com/pixelos/seventeen/PixelOS_blanc-17.2-20261228-1122.zip)
 - **GitHub Release（首刷镜像与工具）**：[pixelos-17.2-20261228](https://github.com/moto-blanc-dev/ota/releases/tag/pixelos-17.2-20261228)
 - **在线系统更新 (`blanc.json`)**：已启用（**设置 → 系统 → 软件更新**）
 - **从零编译指南**：[build.md](../build.md)
@@ -124,7 +124,7 @@ After initial installation, install future updates directly from **Settings → 
 
 | 文件名 | 说明 |
 | --- | --- |
-| `PixelOS_blanc-17.2-20261228-1013.zip` | 完整 Virtual A/B Partial OTA 包（Cloudflare R2 直链，含 `boot`/`recovery`/`system`/`system_dlkm`/`system_ext`/`product`/`vbmeta_system`） |
+| `PixelOS_blanc-17.2-20261228-1122.zip` | 完整 Virtual A/B Partial OTA 包（Cloudflare R2 直链，含 `boot`/`recovery`/`system`/`system_dlkm`/`system_ext`/`product`/`vbmeta_system`） |
 | `boot.img` | 首刷用 GKI `6.12.38-android16-5` 内核镜像 |
 | `recovery.img` | 首刷用 PixelOS 17 Recovery（支持 Goodix THP 双屏触控） |
 | `vbmeta_system.img` | 首刷用 `vbmeta_system` 镜像 |
@@ -165,7 +165,7 @@ sha256sum -c SHA256SUMS_ZIP.txt
 2. 返回主菜单，点击 **Apply update → Apply from ADB**。
 3. 在电脑终端执行：
    ```bash
-   adb sideload PixelOS_blanc-17.2-20261228-1013.zip
+   adb sideload PixelOS_blanc-17.2-20261228-1122.zip
    ```
    > `update_engine_sideload` 会将 7 个系统/内核分区写入非活跃槽位并保留原厂 `vendor`/`odm`/`vendor_dlkm`。若提示是否重启到另一槽位安装附加包，选择 **No**。
 4. 点击 **Reboot system now** 重启进入 PixelOS 17.2！

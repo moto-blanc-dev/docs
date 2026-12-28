@@ -31,7 +31,7 @@ Documentation hub for **Motorola Razr Fold** (`blanc` / `blanc_cn` / `XT2651-4`)
 | **Fingerprint / Audio / Haptics** | ✅ Working | Verified on hardware |
 | **Wi-Fi / Bluetooth / NFC / UWB** | ✅ Working | Wi-Fi, BT LE Audio, ST NFC, UWB configured |
 | **Cellular / IMS (VoLTE & VoWiFi)** | ✅ Working | QTI IMS service bound (`isBound=true`) |
-| **eSIM (`OpenEUICC`)** | ✅ Working | Headless (no launcher icon), accessible via **Settings → Network & internet → SIMs** |
+| **eSIM (`EuiccGoogle`)** | ✅ Working | Official Google SIM Manager (`com.google.android.euicc`) + `EuiccPolicy` |
 | **In-App OTA (`Updater`)** | ✅ Working | Virtual A/B Partial OTA streamed from Cloudflare R2 (`blanc-ota.hcgstudio.com`) |
 | **SELinux** | ✅ Enforcing | System + Recovery host `secilc` gates passed; `ro.adb.secure=1`, `ro.debuggable=0` |
 
@@ -40,7 +40,7 @@ Documentation hub for **Motorola Razr Fold** (`blanc` / `blanc_cn` / `XT2651-4`)
 - **Installation Guide (First Flash & OTA)**: [pixelos/install.md](pixelos/install.md)
 - **Build from Source (Kernel + ROM)**: [build.md](build.md)
 - **GitHub Release (First-Flash Images & Scripts)**: [pixelos-17.2-20261228](https://github.com/moto-blanc-dev/ota/releases/tag/pixelos-17.2-20261228)
-- **Direct Single-File OTA ZIP (Cloudflare R2)**: [PixelOS_blanc-17.2-20261228-1013.zip](https://blanc-ota.hcgstudio.com/pixelos/seventeen/PixelOS_blanc-17.2-20261228-1013.zip)
+- **Direct Single-File OTA ZIP (Cloudflare R2)**: [PixelOS_blanc-17.2-20261228-1122.zip](https://blanc-ota.hcgstudio.com/pixelos/seventeen/PixelOS_blanc-17.2-20261228-1122.zip)
 
 ### Organization Repositories (`moto-blanc-dev`)
 
@@ -87,7 +87,7 @@ Flashing custom software carries inherent risks. Always back up your personal da
 | **指纹 / 音频 / 震动** | ✅ 正常 | 实机验证工作正常 |
 | **Wi-Fi / 蓝牙 / NFC / UWB** | ✅ 正常 | Wi-Fi、BT LE Audio、ST NFC、UWB 配置就绪 |
 | **蜂窝 / IMS (VoLTE/VoWiFi)** | ✅ 正常 | QTI IMS 服务正常绑定 (`isBound=true`) |
-| **eSIM (`OpenEUICC`)** | ✅ 正常 | 无桌面图标，通过 **设置 → 网络和互联网 → SIM 卡** 进入 |
+| **eSIM (`EuiccGoogle`)** | ✅ 正常 | 原版 Google 签名 SIM Manager (`com.google.android.euicc`) + `EuiccPolicy` |
 | **在线 OTA 更新 (`Updater`)** | ✅ 正常 | Virtual A/B Partial OTA，Cloudflare R2 (`blanc-ota.hcgstudio.com`) 直链流式下载 |
 | **SELinux** | ✅ Enforcing | 系统与 Recovery 双 `secilc` 门禁通过，`ro.adb.secure=1`、`ro.debuggable=0` |
 
@@ -96,7 +96,7 @@ Flashing custom software carries inherent risks. Always back up your personal da
 - **刷入指南（首刷 / 在线 OTA）**：[pixelos/install.md](pixelos/install.md)
 - **从零编译指南（内核 + ROM）**：[build.md](build.md)
 - **GitHub Release（首刷镜像与工具）**：[pixelos-17.2-20261228](https://github.com/moto-blanc-dev/ota/releases/tag/pixelos-17.2-20261228)
-- **OTA 单文件直链（Cloudflare R2）**：[PixelOS_blanc-17.2-20261228-1013.zip](https://blanc-ota.hcgstudio.com/pixelos/seventeen/PixelOS_blanc-17.2-20261228-1013.zip)
+- **OTA 单文件直链（Cloudflare R2）**：[PixelOS_blanc-17.2-20261228-1122.zip](https://blanc-ota.hcgstudio.com/pixelos/seventeen/PixelOS_blanc-17.2-20261228-1122.zip)
 
 ### 组织全部仓库一览 (`moto-blanc-dev`)
 

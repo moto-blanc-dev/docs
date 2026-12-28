@@ -10,7 +10,7 @@
 
 All builds use a **100% reproducible dual-manifest architecture**:
 1. **Kernel Manifest** ([`moto-blanc-dev/kernel_manifest`](https://github.com/moto-blanc-dev/kernel_manifest)): Builds the stamped GKI `6.12` kernel (`KMI_GENERATION=5`) via AOSP Kleaf/Bazel and validates ABI compatibility against all 660 stock vendor `.ko` modules.
-2. **ROM Local Manifest** ([`moto-blanc-dev/local_manifests`](https://github.com/moto-blanc-dev/local_manifests)): Syncs the device tree, kernel artifacts repo, vendor blobs repo, and upstream `OpenEUICC`, outputting a Virtual A/B Partial OTA ZIP (preserving stock `vendor` / `odm` / `vendor_dlkm`).
+2. **ROM Local Manifest** ([`moto-blanc-dev/local_manifests`](https://github.com/moto-blanc-dev/local_manifests)): Syncs the device tree, kernel artifacts repo, and vendor blobs repo, outputting a Virtual A/B Partial OTA ZIP (preserving stock `vendor` / `odm` / `vendor_dlkm`).
 
 > **Why must the kernel stay on `KMI_GENERATION=5`?**
 > All 660 stock `blanc` vendor `.ko` modules (`333` in `vendor_ramdisk` + `327` in `vendor_dlkm`) are built with `CONFIG_GENDWARFKSYMS=y` against `KMI_GENERATION=5`. Bumping to `KMI_GENERATION=6/7` (`android16-6.12-2025-12`+) causes 1,959 unique / 16,451 total symbol CRC mismatches. Pinning `common-android16-6.12-2025-09` delivers security and bugfix updates through 2026-12-14 (+191 commits ahead of stock) with **0 missing symbols and 0 CRC mismatches**.
@@ -55,7 +55,7 @@ curl -fsSL --create-dirs -o .repo/local_manifests/pixelos-17-qpr2.xml \
   https://raw.githubusercontent.com/moto-blanc-dev/local_manifests/main/pixelos-17-qpr2.xml
 repo sync -c --no-clone-bundle --no-tags -j$(nproc)
 
-# 2. Apply required source patches (frameworks/base multidisplay bootanim + headless OpenEUICC)
+# 2. Apply required source patch (frameworks/base multidisplay bootanim)
 ./device/motorola/blanc/patches/apply-patches.sh .
 
 # 3. Enable CCACHE (keep these exact environment variables across incremental builds)
@@ -66,7 +66,7 @@ ccache -M 50G
 
 # 4. Configure target and build images + Partial A/B OTA package
 source build/envsetup.sh
-lunch custom_blanc-cp4a-user
+lunch custom_blanc-cp4a-userdebug
 m bootimage recoveryimage systemimage systemextimage productimage system_dlkmimage vbmetasystemimage partialotapackage secilc avbtool
 
 # 5. Run host SELinux pre-flash gate (System + Recovery against stock 202504 vendor/odm CILs)
@@ -79,7 +79,7 @@ Output artifacts in `out/target/product/blanc/`:
 
 ### Upstream Hygiene Notes
 
-- Do **not** commit or push directly inside `packages/apps/OpenEUICC` or `frameworks/base`; keep all changes exported as patches under `android_device_motorola_blanc/patches/`.
+- Do **not** commit or push directly inside `frameworks/base`; keep all changes exported as patches under `android_device_motorola_blanc/patches/`.
 - Never commit private signing keys, build logs, or >100 MB binaries into git history.
 
 ---
@@ -90,7 +90,7 @@ Output artifacts in `out/target/product/blanc/`:
 
 本组织采用 **100% 可复现双 Manifest 架构**：
 1. **内核 Manifest**（[`moto-blanc-dev/kernel_manifest`](https://github.com/moto-blanc-dev/kernel_manifest)）：使用 AOSP Kleaf/Bazel 从源码编译带签名 GKI `6.12` 内核（`KMI_GENERATION=5`），并通过全部 660 个原厂 `.ko` 模块的 ABI 门禁校验。
-2. **ROM Local Manifest**（[`moto-blanc-dev/local_manifests`](https://github.com/moto-blanc-dev/local_manifests)）：拉取设备树、内核产物仓、通用 Vendor 仓与上游 `OpenEUICC`，输出 Virtual A/B Partial OTA 包（保留原厂 `vendor`/`odm`/`vendor_dlkm` 分区）。
+2. **ROM Local Manifest**（[`moto-blanc-dev/local_manifests`](https://github.com/moto-blanc-dev/local_manifests)）：拉取设备树、内核产物仓与通用 Vendor 仓，输出 Virtual A/B Partial OTA 包（保留原厂 `vendor`/`odm`/`vendor_dlkm` 分区）。
 
 > **为什么内核必须锁定 `KMI_GENERATION=5`？**
 > Motorola Razr Fold (`blanc`) 原厂全部 660 个 `.ko`（`vendor_ramdisk` 333 + `vendor_dlkm` 327）启用了 `CONFIG_GENDWARFKSYMS=y` 并基于 `KMI_GENERATION=5` 编译。升级到 `KMI_GENERATION=6/7`（`android16-6.12-2025-12` 及以上）会产生 1,959 个唯一符号 / 16,451 处 CRC 失配；而锁定 `common-android16-6.12-2025-09` 可在保持 **0 缺失、0 CRC 失配** 的前提下获得 2026-12-14 的全部安全与稳定补丁（较原厂领先 191 个提交）。
@@ -135,7 +135,7 @@ curl -fsSL --create-dirs -o .repo/local_manifests/pixelos-17-qpr2.xml \
   https://raw.githubusercontent.com/moto-blanc-dev/local_manifests/main/pixelos-17-qpr2.xml
 repo sync -c --no-clone-bundle --no-tags -j$(nproc)
 
-# 2. 应用所需源码补丁（frameworks/base 多屏开机动画 + packages/apps/OpenEUICC 隐藏桌面图标）
+# 2. 应用所需源码补丁（frameworks/base 多屏开机动画）
 ./device/motorola/blanc/patches/apply-patches.sh .
 
 # 3. 启用 CCACHE（务必每次构建保持相同环境变量，避免 CC_WRAPPER 变化触发全量重编）
@@ -146,7 +146,7 @@ ccache -M 50G
 
 # 4. 配置目标并编译镜像与 Partial A/B OTA 包
 source build/envsetup.sh
-lunch custom_blanc-cp4a-user
+lunch custom_blanc-cp4a-userdebug
 m bootimage recoveryimage systemimage systemextimage productimage system_dlkmimage vbmetasystemimage partialotapackage secilc avbtool
 
 # 5. 执行刷前双 SELinux 门禁校验（System + Recovery 对抗原厂 202504 vendor/odm CIL）
@@ -159,5 +159,5 @@ m bootimage recoveryimage systemimage systemextimage productimage system_dlkmima
 
 ### 上游规范提醒
 
-- **不要**在 `packages/apps/OpenEUICC` 或 `frameworks/base` 内直接 commit / push，所有源码改动必须以补丁形式保存在 `android_device_motorola_blanc/patches/`。
+- **不要**在 `frameworks/base` 内直接 commit / push，所有源码改动必须以补丁形式保存在 `android_device_motorola_blanc/patches/`。
 - **切勿**将私有签名密钥、构建日志或超过 100 MB 的镜像提交进 Git 仓库。

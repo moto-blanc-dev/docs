@@ -67,5 +67,5 @@ fastboot reboot recovery
 echo "==> Done! In PixelOS Recovery (touch enabled):"
 echo "    1. First-time clean install ONLY: Factory reset -> Format data/factory reset"
 echo "    2. Apply update -> Apply from ADB"
-echo "    3. Run: adb sideload PixelOS_blanc-17.2-20261228-1013.zip"
+echo "    3. Run: adb sideload PixelOS_blanc-17.2-20261228-1122.zip"
 echo "    4. Choose No on add-ons prompt, then Reboot system now"
