@@ -14,15 +14,20 @@
 
 ---
 
-## 重要警告：切勿在零售机上回锁 Bootloader！
+## 重要说明：关于自定义 AVB 密钥（`avb_custom_key`）与重锁 Bootloader（`YELLOW`）
 
-> **为什么不能刷完后回锁 Bootloader？**
-> 我们已直接反汇编实机 `abl`（`LinuxLoader.efi`）机器码确认：
-> 1. 虽然 `fastboot flash avb_custom_key avb_pkmd.bin` 可以在解锁态成功写入自定义 AVB 公钥，但 `ValidateVbmetaPublicKey` 在调用 `GetUserKey()` 读取 `avb_custom_key` 前会检查门禁函数：仅当设备处于解锁态、非熔断工程板或摩托罗拉内部工程 CID (`0x000F`) 时才允许使用 `avb_custom_key`。
-> 2. **在零售机回锁态下，ABL 会直接跳过 `avb_custom_key`**，只认内置的 Motorola 原厂公钥，并触发 `WARNING: OEM images are required in the LOCKED state. Flash a proper OEM signed vbmeta.img first.` 与 `SSM: boot.img not OEM signed in locked state`，导致无法开机。
-> 3. `abl` 受高通 QFPROM/XBL 硬件 Secure Boot 保护，**绝对不可修改**（修改 1 字节即进 EDL 9008 变砖）。
->
-> **推荐安全方案**：**保持 Bootloader 解锁态**，配合 `avb_custom_key` + 完整 AVB（`vbmeta --flags 0` + 全分区 `dm-verity` Enforcing）即可实现除 BL 锁外完整的全链路分区校验。
+我们已通过实机 `abl`（`LinuxLoader.efi`）反汇编并在零售机（`blanc_cn` / `XT2651-4` / `cid: 0x000B` / `secure: yes`）上**实机验证通过**：
+
+1. **零售机支持重锁 Bootloader + `avb_custom_key`（`YELLOW` 验证启动态）**：
+   - 执行 `fastboot oem lock` 后，Motorola `abl` 进入重锁态（状态码 `0x88ff`，`securestate: flashing_locked:SDP`），与出厂未解锁态（`0x0000`）不同：**重锁态 `0x88ff` 下 `ValidateVbmetaPublicKey` 会主动调用 `GetUserKey()` 校验已刷入的 `avb_custom_key`（`avb_pkmd.bin`），并跳过仅限出厂锁机态的 SSM OEM 签名拦截**。
+   - 实机已验证在 `flashing_locked:SDP` + `verity-state: enforcing (0)` 下正常进入 PixelOS 17.2 系统。
+2. **重锁前必须满足的安全前提（防砖底线）**：
+   - **必须先在解锁态下验证 `vbmeta_full_embedded.img`（`flags=0`）能正常开机进入系统**，再执行 `fastboot oem lock`；
+   - **必须确保 `OEM unlocking` 开启**（即 `frp` 分区末字节为 `0x01`，在 PixelOS Recovery 中可用 `dd if=/dev/block/by-name/frp ...` 确认）。只要 `frp` 末字节为 `0x01`，从重锁态 `0x88ff` 执行 `fastboot oem unlock` 可随时免解锁码重新解锁；**若关闭了 OEM 解锁再回锁，一旦无法开机将失去 Fastboot 解锁退路**；
+   - **绝对不可修改或刷入改版 `abl`**：高通 SM8845 QFPROM/XBL 硬件 Secure Boot 强制验签 `abl`，修改 1 字节即进 EDL 9008 变砖。
+3. **重锁态与在线 OTA 的取舍**：
+   - 解锁态 + 双槽 `vbmeta_disabled.img`（下方方式 A）：可直接通过系统内 **软件更新 (`Updater`)** 无缝跨槽升级内核与系统；
+   - 重锁态 + `vbmeta_full_embedded.img`（下方方式 B）：享受完整的 `flashing_locked:SDP` + `YELLOW` 自定义公钥 + 全分区 `dm-verity` Enforcing；但在未来安装包含新 `boot`/`recovery`/`system_dlkm` 或需要切槽的 OTA 前，需先同步目标槽位匹配的 `vbmeta`（或先 `fastboot oem unlock` 后更新再重锁）。
 
 ---
 
@@ -97,23 +102,40 @@ sha256sum -c SHA256SUMS_ZIP.txt
 
 ---
 
-## 4. 进阶：启用完整 AVB (`flags=0` + `dm-verity` Enforcing)
+## 4. 进阶（方式 B）：启用完整 AVB (`flags=0` + `dm-verity` Enforcing) 并可选重锁 Bootloader (`YELLOW`)
 
-如果你希望在解锁态下启用与原厂一致的 **全分区 `dm-verity` Enforcing + 全部物理分区哈希校验**：
+如果你希望启用 **全分区 `dm-verity` Enforcing + 全部物理分区哈希校验 + 自定义 AVB 公钥重锁 Bootloader（`YELLOW` 态）**：
 
-1. 确保已通过 `fastboot flash avb_custom_key avb_pkmd.bin` 写入本发布版的自定义 AVB 公钥。
-2. 使用设备当前活跃槽位的原厂 `vbmeta`（或从实机提取的 7 个未改动原厂分区描述符：`dtbo`、`init_boot`、`pvmfw`、`vendor_boot`、`odm`、`vendor`、`vendor_dlkm`），按 [build.md](../build.md) 第四步运行 `build_full_avb_vbmeta.py --mode embedded --flags 0` 生成与当前槽位完全匹配的 `vbmeta_full_embedded.img`（需使用对应的签名密钥，或自行编译 ROM 并使用自己的密钥签发全套镜像）。
-3. 刷入 `vbmeta_full_embedded.img` 到当前活跃槽位后重启：
+1. **刷入自定义 AVB 公钥**：
+   ```bash
+   fastboot flash avb_custom_key avb_pkmd.bin
+   ```
+2. **生成匹配本机当前槽位的完整 AVB `vbmeta_full_embedded.img`**：
+   使用设备当前活跃槽位的原厂 `vbmeta`（或从实机当前活跃槽位提取的 7 个未改动原厂分区描述符：`dtbo`、`init_boot`、`pvmfw`、`vendor_boot`、`odm`、`vendor`、`vendor_dlkm`），按 [build.md](../build.md) 第四步运行 `build_full_avb_vbmeta.py --mode embedded --flags 0 --hab-meta blanc_11`（需使用与你刷入的 `boot`/`recovery`/`vbmeta_system` 对应的签名密钥）。
+3. **先在解锁态验证完整 AVB 开机（必做）**：
    ```bash
    fastboot flash vbmeta_<slot> vbmeta_full_embedded.img
    fastboot reboot
    ```
-4. 开机后通过 ADB 验证：
+   开机后通过 ADB 确认：
    ```bash
    adb shell getprop ro.boot.veritymode                # 应返回 enforcing
    adb shell getprop ro.boot.vbmeta.public_key_digest  # 与 avb_pkmd.bin SHA-256 一致
    adb shell ls -l /dev/block/mapper/ | grep verity    # 全部 7 个逻辑分区均为 *-verity
    ```
+4. **（可选）重锁 Bootloader（实机已验证通过）**：
+   - 先确认 **OEM 解锁（`frp` 末字节 `0x01`）处于开启状态**（在 Recovery ADB 下检查 `FRP=$(readlink -f /dev/block/by-name/frp); dd if="$FRP" bs=1 skip=$(($(blockdev --getsize64 "$FRP")-1)) count=1 2>/dev/null | od -An -tx1` 应输出 `01`）。
+   - 进入 Bootloader Fastboot 执行重锁（**注意：重锁会清空 `userdata` 并弹出手机屏幕确认界面**）：
+     ```bash
+     fastboot oem lock
+     ```
+   - 在手机屏幕按音量/电源键确认后，检查状态：
+     ```bash
+     fastboot getvar securestate    # 应返回 flashing_locked:SDP
+     fastboot getvar verity-state   # 应返回 enforcing (0)
+     fastboot reboot
+     ```
+   - 设备将在 **`YELLOW` 锁机态**下正常启动进入 PixelOS 17.2。日后如需重新解锁，在 Bootloader 下执行 `fastboot oem unlock`（`frp` 末字节为 `0x01` 时无需再次输入解锁码）。
 
 ---
 

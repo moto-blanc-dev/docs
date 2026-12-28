@@ -19,7 +19,7 @@
 | **内外折叠双屏 / 颜色管理** | ✅ 正常 | 外屏 + 内屏自动切换、HDR/WCG 色调校准、双屏开机动画、OOBE 手势正常 |
 | **自编 GKI 6.12 内核** | ✅ 正常 | `6.12.38-android16-5-gb059e02d4f1b-4k` (`KMI_GENERATION=5`)，660/660 原厂模块 0 失配 |
 | **PixelOS Recovery 触控** | ✅ 正常 | Goodix THP (`odm_tsc` + 6 个触控 `.ko`) 冷启动自动生效，内/外屏可用 |
-| **完整 AVB + `dm-verity` Enforcing** | ✅ 正常 | 支持 `avb_custom_key` + `flags=0` 全分区强制校验（**保持解锁态，切勿回锁 BL**） |
+| **完整 AVB + 自定义密钥回锁 (`YELLOW`)** | ✅ 实机通过 | 支持 `avb_custom_key` + `flags=0` 全分区 `dm-verity` Enforcing + `fastboot oem lock` 零售机重锁 (`flashing_locked:SDP`) |
 | **后置多摄 / 前置相机** | ✅ 正常 | 7 颗相机（含 0.5x/1x/2x/3x 逻辑多摄）切换正常 |
 | **指纹 / 音频 / 震动** | ✅ 正常 | 实机验证工作正常 |
 | **Wi-Fi / 蓝牙 / NFC / UWB** | ✅ 正常 | Wi-Fi、BT LE Audio、ST NFC、UWB 配置就绪 |
@@ -49,4 +49,4 @@
 
 ## 免责声明
 
-刷机存在风险，操作前请务必备份个人重要数据，并**切勿在刷入第三方系统后回锁 Bootloader**。使用本组织发布的镜像、源码与脚本即表示您自行承担相关风险。
+刷机存在风险，操作前请务必备份个人重要数据。如需启用 `avb_custom_key` 重锁 Bootloader，务必在锁机前确认 **OEM 解锁（`frp` 末字节 `0x01`）已开启** 且当前活跃槽位 `vbmeta` 已在解锁态实机验证可正常开机。使用本组织发布的镜像、源码与脚本即表示您自行承担相关风险。
