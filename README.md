@@ -24,14 +24,13 @@ Documentation hub for **Motorola Razr Fold** (`blanc` / `blanc_cn` / `XT2651-4`)
 
 | Component | Status | Notes |
 | --- | --- | --- |
-| **Dual Foldable Displays & Color** | ✅ Working | Cover + inner switching, calibrated WCG/HDR color management, dual-display bootanimation, OOBE gestures |
+| **Dual Foldable Displays & Color** | ✅ Working | Cover + inner switching, calibrated WCG/HDR color management, dual-display bootanimation, foldable gesture orientation |
 | **Self-Compiled GKI 6.12 Kernel** | ✅ Working | `6.12.38-android16-5-gb059e02d4f1b-4k` (`KMI_GENERATION=5`), 660/660 stock vendor modules matched (0 missing, 0 CRC mismatches) |
 | **PixelOS Recovery Touch** | ✅ Working | Goodix THP (`odm_tsc` + 6 stock touch `.ko` modules) auto-loaded on cold boot for both screens |
 | **Multi-Camera (Rear & Front)** | ✅ Working | All 7 cameras detected, 0.5x / 1x / 2x / 3x rear lens switching |
 | **Fingerprint / Audio / Haptics** | ✅ Working | Verified on hardware |
 | **Wi-Fi / Bluetooth / NFC / UWB** | ✅ Working | Wi-Fi, BT LE Audio, ST NFC, UWB configured |
 | **Cellular / IMS (VoLTE & VoWiFi)** | ✅ Working | QTI IMS service bound (`isBound=true`) |
-| **eSIM (`EuiccGoogle`)** | ✅ Working | Official Google SIM Manager (`com.google.android.euicc`) + `EuiccPolicy` |
 | **In-App OTA (`Updater`)** | ✅ Working | Virtual A/B Partial OTA streamed from Cloudflare R2 (`blanc-ota.hcgstudio.com`) |
 | **SELinux** | ✅ Enforcing | System + Recovery host `secilc` gates passed; `ro.adb.secure=1`, `ro.debuggable=0` |
 
@@ -80,14 +79,13 @@ Flashing custom software carries inherent risks. Always back up your personal da
 
 | 功能模块 | 状态 | 备注 |
 | --- | --- | --- |
-| **内外折叠双屏 / 颜色管理** | ✅ 正常 | 外屏 + 内屏自动切换、HDR/WCG 色调校准、双屏开机动画、OOBE 手势正常 |
+| **内外折叠双屏 / 颜色管理** | ✅ 正常 | 外屏 + 内屏自动切换、HDR/WCG 色调校准、双屏开机动画、折叠手势方向正常 |
 | **自编 GKI 6.12 内核** | ✅ 正常 | `6.12.38-android16-5-gb059e02d4f1b-4k` (`KMI_GENERATION=5`)，660/660 原厂模块 0 失配 |
 | **PixelOS Recovery 触控** | ✅ 正常 | Goodix THP (`odm_tsc` + 6 个触控 `.ko`) 冷启动自动生效，内/外屏可用 |
 | **后置多摄 / 前置相机** | ✅ 正常 | 7 颗相机（含 0.5x/1x/2x/3x 逻辑多摄）切换正常 |
 | **指纹 / 音频 / 震动** | ✅ 正常 | 实机验证工作正常 |
 | **Wi-Fi / 蓝牙 / NFC / UWB** | ✅ 正常 | Wi-Fi、BT LE Audio、ST NFC、UWB 配置就绪 |
 | **蜂窝 / IMS (VoLTE/VoWiFi)** | ✅ 正常 | QTI IMS 服务正常绑定 (`isBound=true`) |
-| **eSIM (`EuiccGoogle`)** | ✅ 正常 | 原版 Google 签名 SIM Manager (`com.google.android.euicc`) + `EuiccPolicy` |
 | **在线 OTA 更新 (`Updater`)** | ✅ 正常 | Virtual A/B Partial OTA，Cloudflare R2 (`blanc-ota.hcgstudio.com`) 直链流式下载 |
 | **SELinux** | ✅ Enforcing | 系统与 Recovery 双 `secilc` 门禁通过，`ro.adb.secure=1`、`ro.debuggable=0` |
 
