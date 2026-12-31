@@ -10,6 +10,8 @@
 
 Every component of the Motorola Razr Fold (`blanc`) mainline Arch Linux release is open-source under [`moto-blanc-dev`](https://github.com/moto-blanc-dev) and reproducible on an `x86_64` Linux host **without QEMU**.
 
+> Looking to bring up **Robot Shell** on a different ARM64 device? See the end-to-end [Porting Robot Shell to a New Device Guide](porting.md).
+
 ### 1. Mainline Linux 7.4 Kernel (`7.4.0-moto-blanc`)
 
 Repository: [`moto-blanc-dev/linux-moto-blanc`](https://github.com/moto-blanc-dev/linux-moto-blanc) (branch `blanc-7.4`, tag `v7.4.0-moto-blanc`)
@@ -84,6 +86,8 @@ This produces `super-moto-blanc-installer.simg` containing:
 ## 中文
 
 Motorola Razr Fold (`blanc`) 主线 Arch Linux 项目的全部组件均已开源在 [`moto-blanc-dev`](https://github.com/moto-blanc-dev) 组织下，支持在 `x86_64` Linux 主机上**无需 QEMU** 全量交叉复现编译。
+
+> 如需将 **Robot Shell** 移植到其他 ARM64 设备，请查阅完整移植教程：[将 Robot Shell 移植到新设备的完整指南](porting.md)。
 
 ### 1. 主线 Linux 7.4 内核（`7.4.0-moto-blanc`）
 

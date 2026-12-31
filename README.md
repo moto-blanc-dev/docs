@@ -28,6 +28,7 @@ Documentation hub for **Motorola Razr Fold** (`blanc` / `XT2651-1` / `XT2651-4` 
 
 - **Installation Guide (Fastboot Flasher, Anti-Rollback Matrix & Touch Installer)**: [linux/install.md](linux/install.md)
 - **Build from Source (Kernel, EDK2, Cross-Compiled PKGBUILDs, LineageOS & EROFS Installer)**: [linux/build.md](linux/build.md)
+- **Porting Robot Shell to a New Device (EDK2, Mainline Linux, Host Bridge & Android Build)**: [linux/porting.md](linux/porting.md)
 - **Package Mirror**: [`https://mirror.renegade-project.tech/arch/aarch64`](https://mirror.renegade-project.tech/arch/aarch64)
 
 | Component | Status | Notes |
@@ -113,6 +114,7 @@ Flashing custom software carries inherent risks. Always back up your personal da
 
 - **安装与线刷指南（含官方防回滚位矩阵与机内触屏安装流程）**：[linux/install.md](linux/install.md)
 - **从零复现编译指南（内核、EDK2、PKGBUILDs 交叉编译、LineageOS 与 EROFS 安装器）**：[linux/build.md](linux/build.md)
+- **将 Robot Shell 移植到新设备的完整指南（EDK2、主线内核、宿主桥接与安卓构建）**：[linux/porting.md](linux/porting.md)
 - **软件源镜像**：[`https://mirror.renegade-project.tech/arch/aarch64`](https://mirror.renegade-project.tech/arch/aarch64)
 
 | 功能模块 | 状态 | 备注 |
