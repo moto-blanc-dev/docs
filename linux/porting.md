@@ -395,7 +395,7 @@ Fork [`moto-blanc-dev/robot-shell`](https://github.com/moto-blanc-dev/robot-shel
 
 ### Stage 5: Building & Porting Android (LineageOS 23.2 / Android 16 QPR2)
 
-Robot Shell runs full source-built **LineageOS 23.2 (`user` build, Vanilla or MindTheGapps)** inside Waydroid LXC, compiled on an `x86_64` Linux host (recommended: ≥ 16 CPU cores, ≥ 32–64 GB RAM, ~350 GB free disk space, `ccache` 100 GB).
+Robot Shell runs full source-built **LineageOS 23.2 (`user` build, Vanilla or NikGapps Stock)** inside Waydroid LXC, compiled on an `x86_64` Linux host (recommended: ≥ 16 CPU cores, ≥ 32–64 GB RAM, ~350 GB free disk space, `ccache` 100 GB).
 
 #### 5.1 Sync LineageOS 23.2 + Waydroid + 4 Standalone Apps
 
@@ -491,11 +491,11 @@ Export your final modified commits per repo with `git format-patch` into your ow
      --variant vanilla \
      --out-dir ./release-images
 
-   # GApps user build (with MindTheGapps 16.0 arm64 zip)
+   # GApps user build (with NikGapps Stock 16 arm64 zip)
    /path/to/scripts/build-lineage.sh \
      --tree "$(pwd)" \
      --variant gapps \
-     --gapps-zip /path/to/MindTheGapps-16.0.0-arm64-*.zip \
+     --gapps-zip /path/to/NikGapps-stock-arm64-16-*.zip \
      --out-dir ./release-images
    ```
    Under the hood, `build-lineage.sh` runs `lunch lineage_waydroid_arm64_only-bp4a-user && mka systemimage vendorimage` and archives `system.img`, `vendor.img`, and `robot-lineage-version.txt` into `lineage-23.2-<vendor>-<device>-<variant>-<date>.tar.zst` + `.sha256`.
@@ -959,7 +959,7 @@ Fork [`moto-blanc-dev/robot-shell`](https://github.com/moto-blanc-dev/robot-shel
 
 ### 第五阶段：安卓构建与适配（LineageOS 23.2 / Android 16 QPR2）
 
-Robot Shell 在 Waydroid LXC 中运行完全从源码编译的 **LineageOS 23.2（`user` 版，支持标准版与 MindTheGapps 版）**。编译主机建议：`x86_64` Linux，≥ 16 核 CPU，≥ 32～64 GB 内存，可用磁盘 ≥ 350 GB，`ccache` 100 GB。
+Robot Shell 在 Waydroid LXC 中运行完全从源码编译的 **LineageOS 23.2（`user` 版，支持标准版与 NikGapps Stock 版）**。编译主机建议：`x86_64` Linux，≥ 16 核 CPU，≥ 32～64 GB 内存，可用磁盘 ≥ 350 GB，`ccache` 100 GB。
 
 #### 5.1 同步 LineageOS 23.2 + Waydroid + 4 个独立系统应用
 
@@ -1053,11 +1053,11 @@ repo sync -c -j$(nproc) --force-sync --no-clone-bundle --no-tags
      --variant vanilla \
      --out-dir ./release-images
 
-   # 编译 GApps 版 (内置 MindTheGapps 16.0 arm64, user)
+   # 编译 GApps Stock 版 (内置 NikGapps Stock 16 arm64, user)
    /path/to/scripts/build-lineage.sh \
      --tree "$(pwd)" \
      --variant gapps \
-     --gapps-zip /path/to/MindTheGapps-16.0.0-arm64-*.zip \
+     --gapps-zip /path/to/NikGapps-stock-arm64-16-*.zip \
      --out-dir ./release-images
    ```
    脚本底层执行 `lunch lineage_waydroid_arm64_only-bp4a-user && mka systemimage vendorimage`，并将 `system.img`、`vendor.img` 与 `robot-lineage-version.txt` 打包为 `lineage-23.2-<vendor>-<device>-<variant>-<date>.tar.zst` 及 `.sha256` 校验文件。

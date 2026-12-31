@@ -95,7 +95,7 @@ After rebooting, EDK2 launches `systemd-boot`, which automatically starts the to
    - Select one graphical environment:
      - **Robot Shell (Recommended)** → also choose Android image variant downloaded from Cloudflare R2 (`blanc-ota.hcgstudio.com`):
        - **LineageOS (Vanilla)** (`lineage-23.2-moto-blanc-vanilla-*.tar.zst`)
-       - **LineageOS + GApps** (`lineage-23.2-moto-blanc-gapps-*.tar.zst`, includes MindTheGapps)
+       - **LineageOS + GApps** (`lineage-23.2-moto-blanc-gapps-*.tar.zst`, includes NikGapps Stock)
      - **KDE Plasma Desktop** (includes Plasma Login Manager, `moto-blanc-fold-switch`, and `plasma-keyboard`)
      - **GNOME Desktop** (includes GDM, `moto-blanc-fold-switch`, and built-in on-screen keyboard)
 4. **Account & Hostname**:
@@ -205,7 +205,7 @@ fastboot reboot
    - 图形界面三选一：
      - **Robot Shell（推荐）**：同时选择从 Cloudflare R2（`blanc-ota.hcgstudio.com`）下载的专用 `user` 版 Android 镜像：
        - **LineageOS 标准版**（`lineage-23.2-moto-blanc-vanilla-*.tar.zst`）
-       - **LineageOS + GApps**（`lineage-23.2-moto-blanc-gapps-*.tar.zst`，内置 MindTheGapps）
+       - **LineageOS + GApps**（`lineage-23.2-moto-blanc-gapps-*.tar.zst`，内置 NikGapps Stock）
      - **KDE Plasma 桌面**（Plasma DM + 折叠屏自动切屏 + `plasma-keyboard` 虚拟键盘）
      - **GNOME 桌面**（GDM + 折叠屏自动切屏 + 内置触屏虚拟键盘）
 4. **账户与主机名设置**：

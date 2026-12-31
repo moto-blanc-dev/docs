@@ -54,11 +54,11 @@ Standalone Android App Repositories (pulled automatically by `local_manifests/03
 - [`moto-blanc-dev/android_packages_apps_ArchPackages`](https://github.com/moto-blanc-dev/android_packages_apps_ArchPackages)
 - [`moto-blanc-dev/android_packages_apps_LinuxPolkitAgent`](https://github.com/moto-blanc-dev/android_packages_apps_LinuxPolkitAgent)
 
-Follow the README inside `lineage-23.2-moto-blanc-patches` to sync LineageOS 23.2, apply all 71 patches across 13 repositories via `scripts/apply-patches.sh`, and build both `vanilla` and `gapps` (`MindTheGapps`) `user` variants with `ccache`:
+Follow the README inside `lineage-23.2-moto-blanc-patches` to sync LineageOS 23.2, apply the patch series across 13 repositories via `scripts/apply-patches.sh`, and build both `vanilla` and `gapps` (`NikGapps Stock`) `user` variants with `ccache`:
 
 ```bash
 ./scripts/build-lineage.sh --variant vanilla --ccache-dir /mnt/ccache
-./scripts/build-lineage.sh --variant gapps --gapps-zip /path/to/MindTheGapps-16.0.0-arm64.zip --ccache-dir /mnt/ccache
+./scripts/build-lineage.sh --variant gapps --gapps-zip /path/to/NikGapps-stock-arm64-16-20260222-signed.zip --ccache-dir /mnt/ccache
 ```
 
 ### 5. Read-Only EROFS Installer, ESP & Sparse `super` Image
@@ -130,11 +130,11 @@ cd pkgbuilds
 - [`moto-blanc-dev/android_packages_apps_ArchPackages`](https://github.com/moto-blanc-dev/android_packages_apps_ArchPackages)
 - [`moto-blanc-dev/android_packages_apps_LinuxPolkitAgent`](https://github.com/moto-blanc-dev/android_packages_apps_LinuxPolkitAgent)
 
-按照 `lineage-23.2-moto-blanc-patches` 中的说明同步 LineageOS 23.2，运行 `scripts/apply-patches.sh` 应用全部 13 个仓库的 71 份补丁，并启用 `ccache` 分别编译标准版与 GApps 版：
+按照 `lineage-23.2-moto-blanc-patches` 中的说明同步 LineageOS 23.2，运行 `scripts/apply-patches.sh` 应用全部 13 个仓库的补丁集，并启用 `ccache` 分别编译标准版与 GApps Stock 版：
 
 ```bash
 ./scripts/build-lineage.sh --variant vanilla --ccache-dir /mnt/ccache
-./scripts/build-lineage.sh --variant gapps --gapps-zip /path/to/MindTheGapps-16.0.0-arm64.zip --ccache-dir /mnt/ccache
+./scripts/build-lineage.sh --variant gapps --gapps-zip /path/to/NikGapps-stock-arm64-16-20260222-signed.zip --ccache-dir /mnt/ccache
 ```
 
 ### 5. 只读 EROFS 安装器、ESP 与稀疏 `super` 镜像
